@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub - Online Learning Platform</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+<style>
+    /* ========== RESET & BASE ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f8f9fa;
+}
+
+/* ========== TYPOGRAPHY ========== */
+h1, h2, h3, h4 {
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; color: #2c3e50; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.2rem; }
+
+/* ========== HEADER & NAVIGATION ========== */
+header {
+    background: linear-gradient(135deg, #1a2a6c, #2d3561);
+    color: #fff;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo img {
+    border-radius: 50%;
+    border: 2px solid #fff;
+}
+
+.logo h1 {
+    font-size: 1.8rem;
+    margin-bottom: 0;
+    background: linear-gradient(135deg, #ffd700, #ff6b6b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text; /* Added for modern browsers */
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+nav ul li a:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+nav ul li a.active {
+    background: #ffd700;
+    color: #1a2a6c;
+}
+
+/* ========== MAIN CONTENT ========== */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    min-height: calc(100vh - 250px);
+}
+
+/* ========== HERO SECTION ========== */
+.hero {
+    background: linear-gradient(rgba(26, 42, 108, 0.8), rgba(45, 53, 97, 0.9)), 
+                url('../images/hero-bg.jpg') center/cover no-repeat;
+    color: #fff;
+    padding: 4rem 2rem;
+    border-radius: 15px;
+    text-align: center;
+    margin-bottom: 3rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.hero-content h2 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: #fff;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto 2rem;
+}
+
+/* ========== BUTTONS ========== */
+.btn-primary {
+    display: inline-block;
+    background: linear-gradient(135deg, #ffd700, #ff6b6b);
+    color: #1a2a6c;
+    padding: 0.8rem 2.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 215, 0, 0.6);
+}
+
+.btn-secondary {
+    display: inline-block;
+    background: transparent;
+    color: #1a2a6c;
+    padding: 0.6rem 1.5rem;
+    border: 2px solid #1a2a6c;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background: #1a2a6c;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.btn-small {
+    display: inline-block;
+    background: linear-gradient(135deg, #ffd700, #ff6b6b);
+    color: #1a2a6c;
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+.btn-small:hover {
+    transform: scale(1.05);
+}
+
+/* ========== FEATURES ========== */
+.features {
+    margin-bottom: 3rem;
+}
+
+.features h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.features-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+}
+
+.feature-card {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: center;
+    flex: 1 1 220px;
+    max-width: 280px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    border-top: 4px solid #ffd700;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+/* ========== COURSE GRID ========== */
+.course-grid, 
+.gallery-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+    margin-bottom: 3rem;
+}
+
+.course-card {
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    flex: 1 1 300px;
+    max-width: 350px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+}
+
+.course-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.course-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.course-info {
+    padding: 1.5rem;
+}
+
+.course-info h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.course-price {
+    display: block;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #1a2a6c;
+    margin: 0.8rem 0;
+}
+
+/* ========== GALLERY ========== */
+.gallery-item {
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    flex: 1 1 280px;
+    max-width: 350px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.gallery-item figcaption {
+    padding: 1rem;
+}
+
+.badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #ffd700, #ff6b6b);
+    color: #1a2a6c;
+    padding: 0.2rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-top: 0.5rem;
+}
+
+/* ========== TABLES ========== */
+.table-container {
+    overflow-x: auto;
+    margin: 2rem 0;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 15px;
+}
+
+thead {
+    background: linear-gradient(135deg, #1a2a6c, #2d3561);
+    color: #fff;
+}
+
+th {
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+}
+
+td {
+    padding: 1rem;
+    border-bottom: 1px solid #eee;
+}
+
+tbody tr:hover {
+    background: #f8f9fa;
+}
+
+tbody tr:nth-child(even) {
+    background: #f8f9fa;
+}
+
+tbody tr:nth-child(even):hover {
+    background: #e9ecef;
+}
+
+tfoot {
+    background: #2d3561;
+    color: #fff;
+    font-weight: 500;
+}
+
+tfoot td {
+    padding: 1rem;
+    text-align: center;
+    border-bottom: none;
+}
+
+/* ========== FORMS ========== */
+.booking-form {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+fieldset {
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+legend {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1a2a6c;
+    padding: 0 1rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #2c3e50;
+}
+
+.required {
+    color: #ff6b6b;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #1a2a6c;
+    box-shadow: 0 0 0 3px rgba(26, 42, 108, 0.1);
+}
+
+/* Fixed: Removed invalid :invalid:not(:placeholder-shown) selectors */
+/* Use these simpler validations instead */
+.form-group input:invalid {
+    border-color: #ff6b6b;
+}
+
+.form-group input:valid {
+    border-color: #28a745;
+}
+
+.radio-group,
+.checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding-top: 0.5rem;
+}
+
+.radio-group label,
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.radio-group input[type="radio"],
+.checkbox-group input[type="checkbox"] {
+    width: 1.2rem;
+    height: 1.2rem;
+    cursor: pointer;
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.form-actions button {
+    padding: 0.8rem 2.5rem;
+    font-size: 1rem;
+}
+
+/* ========== HELP PAGE ========== */
+.help-section {
+    margin-bottom: 3rem;
+}
+
+.help-card {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    margin-bottom: 1.5rem;
+}
+
+.help-card h3 {
+    color: #1a2a6c;
+    margin-bottom: 1rem;
+}
+
+.help-card ul, 
+.help-card ol {
+    padding-left: 1.5rem;
+}
+
+.help-card li {
+    margin-bottom: 0.5rem;
+}
+
+.help-note {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: #fff3cd;
+    border-radius: 8px;
+    border-left: 4px solid #ffc107;
+}
+
+.help-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.faq-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.faq-item {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+}
+
+.faq-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+.faq-item h3 {
+    color: #1a2a6c;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+/* ========== ABOUT PAGE ========== */
+.creator-profile {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.creator-info {
+    flex: 1 1 300px;
+}
+
+.creator-info h3 {
+    color: #1a2a6c;
+    margin-bottom: 1rem;
+}
+
+.creator-info p {
+    margin-bottom: 0.5rem;
+}
+
+.creator-message {
+    flex: 1 1 300px;
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 10px;
+    border-left: 4px solid #ffd700;
+}
+
+.creator-message h4 {
+    color: #1a2a6c;
+    margin-bottom: 1rem;
+}
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.overview-card {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+}
+
+.overview-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+.overview-card ul {
+    padding-left: 1.5rem;
+}
+
+.overview-card ul li {
+    margin-bottom: 0.3rem;
+}
+
+.skills-table {
+    margin-bottom: 2rem;
+}
+
+.contact-details {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.contact-details p {
+    margin-bottom: 0.5rem;
+}
+
+.contact-details a {
+    color: #1a2a6c;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-details a:hover {
+    color: #ffd700;
+    text-decoration: underline;
+}
+
+/* ========== PAGE HEADER ========== */
+.page-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding: 2rem;
+    background: linear-gradient(135deg, #f8f9fa, #fff);
+    border-radius: 15px;
+    border-bottom: 4px solid #ffd700;
+}
+
+.page-header h1 {
+    color: #1a2a6c;
+}
+
+.page-header p {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+/* ========== EXTERNAL LINKS ========== */
+.external-links {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    margin: 2rem 0;
+}
+
+.external-links ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding: 0;
+}
+
+.external-links ul li a {
+    color: #1a2a6c;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.external-links ul li a:hover {
+    color: #ffd700;
+    text-decoration: underline;
+}
+
+/* ========== FOOTER ========== */
+footer {
+    background: linear-gradient(135deg, #1a2a6c, #2d3561);
+    color: #fff;
+    margin-top: 3rem;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.footer-section h3, 
+.footer-section h4 {
+    color: #ffd700;
+    margin-bottom: 1rem;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section ul li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-section ul li a {
+    color: #ddd;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-section ul li a:hover {
+    color: #ffd700;
+}
+
+.footer-bottom {
+    background: rgba(0,0,0,0.2);
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+    
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+    
+    nav ul li a {
+        padding: 0.3rem 0.8rem;
+        font-size: 0.9rem;
+    }
+    
+    .hero-content h2 {
+        font-size: 2rem;
+    }
+    
+    .hero-content p {
+        font-size: 1rem;
+    }
+    
+    .features-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .feature-card {
+        max-width: 100%;
+        width: 100%;
+    }
+    
+    .course-grid, 
+    .gallery-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .course-card, 
+    .gallery-item {
+        max-width: 100%;
+        width: 100%;
+    }
+    
+    .booking-form {
+        padding: 1rem;
+    }
+    
+    .radio-group, 
+    .checkbox-group {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .form-actions button {
+        width: 100%;
+    }
+    
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .creator-profile {
+        flex-direction: column;
+    }
+    
+    .overview-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        font-size: 14px;
+    }
+    
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.5rem; }
+    
+    .hero {
+        padding: 2rem 1rem;
+    }
+    
+    .hero-content h2 {
+        font-size: 1.5rem;
+    }
+    
+    .logo h1 {
+        font-size: 1.4rem;
+    }
+    
+    .table-container {
+        font-size: 0.85rem;
+    }
+    
+    th, td {
+        padding: 0.5rem;
+    }
+}
+</style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header role="banner" aria-label="Site header">
+        <div class="header-container">
+            <div class="logo">
+                <img src="images/logo.png" alt="LearnHub Logo" width="50" height="50">
+                <h1>LearnHub</h1>
+            </div>
+            <nav role="navigation" aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="gallery.html">Courses</a></li>
+                    <li><a href="booking.html">Enroll</a></li>
+                    <li><a href="help.html">Help</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main role="main">
+        <!-- Hero Section -->
+        <section class="hero" aria-label="Hero banner">
+            <div class="hero-content">
+                <h2>Transform Your Future with Online Learning</h2>
+                <p>Access world-class courses from expert instructors. Learn at your own pace, anywhere, anytime.</p>
+                <a href="gallery.html" class="btn-primary">Explore Courses</a>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features" aria-label="Platform features">
+            <h2>Why Choose LearnHub?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎓</div>
+                    <h3>Expert Instructors</h3>
+                    <p>Learn from industry professionals with years of experience.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>Diverse Courses</h3>
+                    <p>Choose from 50+ courses across various disciplines.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💻</div>
+                    <h3>Flexible Learning</h3>
+                    <p>Study at your own pace with lifetime access to materials.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏆</div>
+                    <h3>Certification</h3>
+                    <p>Earn recognized certificates upon course completion.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Popular Courses Section -->
+        <section class="popular-courses" aria-label="Popular courses">
+            <h2>Popular Courses</h2>
+            <div class="course-grid">
+                <article class="course-card">
+                    <img src="images/course-1.jpg" alt="Web Development Course - Learn HTML, CSS and JavaScript" loading="lazy">
+                    <div class="course-info">
+                        <h3>Web Development Bootcamp</h3>
+                        <p>Master HTML, CSS, JavaScript, and React</p>
+                        <span class="course-price">$49.99</span>
+                        <a href="booking.html" class="btn-secondary">Enroll Now</a>
+                    </div>
+                </article>
+                <article class="course-card">
+                    <img src="images/course-2.jpg" alt="Data Science Course - Learn Python, SQL and Machine Learning" loading="lazy">
+                    <div class="course-info">
+                        <h3>Data Science & Analytics</h3>
+                        <p>Python, SQL, Machine Learning fundamentals</p>
+                        <span class="course-price">$59.99</span>
+                        <a href="booking.html" class="btn-secondary">Enroll Now</a>
+                    </div>
+                </article>
+                <article class="course-card">
+                    <img src="images/course-3.jpg" alt="Digital Marketing Course - SEO, Social Media and Analytics" loading="lazy">
+                    <div class="course-info">
+                        <h3>Digital Marketing Mastery</h3>
+                        <p>SEO, Social Media, Content Marketing</p>
+                        <span class="course-price">$39.99</span>
+                        <a href="booking.html" class="btn-secondary">Enroll Now</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer role="contentinfo" aria-label="Site footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>LearnHub</h3>
+                <p>Empowering learners worldwide since 2025</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="gallery.html">Courses</a></li>
+                    <li><a href="booking.html">Enroll</a></li>
+                    <li><a href="help.html">Help</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>Email: info@learnhub.com</p>
+                <p>Phone: +252 61 234 5678</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 LearnHub. All rights reserved. | Student: Ayub Said Ibrahim | ID: C1250092</p>
+        </div>
+    </footer>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Catalog - LearnHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <!-- Header Section -->
+    <header role="banner" aria-label="Site header">
+        <div class="header-container">
+            <div class="logo">
+                <img src="images/logo.png" alt="LearnHub Logo" width="50" height="50">
+                <h1>LearnHub</h1>
+            </div>
+            <nav role="navigation" aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="gallery.html" class="active">Courses</a></li>
+                    <li><a href="booking.html">Enroll</a></li>
+                    <li><a href="help.html">Help</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main role="main">
+        <section class="page-header" aria-label="Page header">
+            <h1>Course Catalog</h1>
+            <p>Explore our wide range of online courses</p>
+        </section>
+
+        <!-- Course Gallery -->
+        <section class="gallery" aria-label="Course gallery">
+            <h2>Featured Courses</h2>
+            <div class="gallery-grid">
+                <figure class="gallery-item">
+                    <img src="images/course-1.jpg" alt="Web Development Bootcamp - HTML, CSS, JavaScript and React" loading="lazy">
+                    <figcaption>
+                        <h3>Web Development Bootcamp</h3>
+                        <p>Full-stack development with React</p>
+                        <span class="badge">Popular</span>
+                    </figcaption>
+                </figure>
+                <figure class="gallery-item">
+                    <img src="images/course-2.jpg" alt="Data Science & Analytics - Python, SQL and Machine Learning" loading="lazy">
+                    <figcaption>
+                        <h3>Data Science & Analytics</h3>
+                        <p>Python, SQL, Machine Learning</p>
+                        <span class="badge">New</span>
+                    </figcaption>
+                </figure>
+                <figure class="gallery-item">
+                    <img src="images/course-3.jpg" alt="Digital Marketing Mastery - SEO, Social Media and Analytics" loading="lazy">
+                    <figcaption>
+                        <h3>Digital Marketing Mastery</h3>
+                        <p>SEO, Social Media, Content Strategy</p>
+                        <span class="badge">Trending</span>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Course Data Table -->
+        <section class="data-table" aria-label="Course information table">
+            <h2>Course Details</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Course Code</th>
+                            <th>Course Name</th>
+                            <th>Instructor</th>
+                            <th>Duration</th>
+                            <th>Price</th>
+                            <th>Enroll</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>WD101</td>
+                            <td>Web Development Bootcamp</td>
+                            <td>Dr. Sarah Ahmed</td>
+                            <td>12 weeks</td>
+                            <td>$49.99</td>
+                            <td><a href="booking.html" class="btn-small">Enroll</a></td>
+                        </tr>
+                        <tr>
+                            <td>DS102</td>
+                            <td>Data Science & Analytics</td>
+                            <td>Prof. Mohamed Ali</td>
+                            <td>14 weeks</td>
+                            <td>$59.99</td>
+                            <td><a href="booking.html" class="btn-small">Enroll</a></td>
+                        </tr>
+                        <tr>
+                            <td>DM103</td>
+                            <td>Digital Marketing Mastery</td>
+                            <td>Ms. Amina Hassan</td>
+                            <td>10 weeks</td>
+                            <td>$39.99</td>
+                            <td><a href="booking.html" class="btn-small">Enroll</a></td>
+                        </tr>
+                        <tr>
+                            <td>AI104</td>
+                            <td>Artificial Intelligence</td>
+                            <td>Dr. Omar Farah</td>
+                            <td>16 weeks</td>
+                            <td>$69.99</td>
+                            <td><a href="booking.html" class="btn-small">Enroll</a></td>
+                        </tr>
+                        <tr>
+                            <td>CL105</td>
+                            <td>Cloud Computing</td>
+                            <td>Mr. Hussein Adan</td>
+                            <td>12 weeks</td>
+                            <td>$54.99</td>
+                            <td><a href="booking.html" class="btn-small">Enroll</a></td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="6">Total Courses: 5 | All courses include lifetime access and certification</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+        <!-- External Links -->
+        <section class="external-links" aria-label="External resources">
+            <h2>Additional Resources</h2>
+            <ul>
+                <li><a href="https://www.coursera.org" target="_blank" rel="noopener noreferrer">Coursera - Partner Platform</a></li>
+                <li><a href="https://www.edx.org" target="_blank" rel="noopener noreferrer">edX - University Courses</a></li>
+                <li><a href="https://www.udemy.com" target="_blank" rel="noopener noreferrer">Udemy - Course Marketplace</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer role="contentinfo" aria-label="Site footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>LearnHub</h3>
+                <p>Empowering learners worldwide since 2025</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="gallery.html">Courses</a></li>
+                    <li><a href="booking.html">Enroll</a></li>
+                    <li><a href="help.html">Help</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>Email: info@learnhub.com</p>
+                <p>Phone: +252 61 234 5678</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 LearnHub. All rights reserved. | Student: Ayub Said Ibrahim | ID: C1250092</p>
+        </div>
+    </footer>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enroll Now - LearnHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <!-- Header Section -->
+    <header role="banner" aria-label="Site header">
+        <div class="header-container">
+            <div class="logo">
+                <img src="images/logo.png" alt="LearnHub Logo" width="50" height="50">
+                <h1>LearnHub</h1>
+            </div>
+            <nav role="navigation" aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="gallery.html">Courses</a></li>
+                    <li><a href="booking.html" class="active">Enroll</a></li>
+                    <li><a href="help.html">Help</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main role="main">
+        <section class="page-header" aria-label="Page header">
+            <h1>Course Enrollment</h1>
+            <p>Register for your desired course today</p>
+        </section>
+
+        <!-- Enrollment Form -->
+        <section class="booking-form" aria-label="Enrollment form">
+            <form action="#" method="POST" novalidate>
+                <!-- Personal Information -->
+                <fieldset>
+                    <legend>Personal Information</legend>
+                    
+                    <div class="form-group">
+                        <label for="fullname">Full Name <span class="required">*</span></label>
+                        <input type="text" id="fullname" name="fullname" required 
+                               placeholder="Enter your full name" minlength="3" maxlength="50">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" required 
+                               placeholder="Enter your email address">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number <span class="required">*</span></label>
+                        <input type="tel" id="phone" name="phone" required 
+                               placeholder="Enter your phone number" pattern="[0-9+]{10,15}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="major">Select Major <span class="required">*</span></label>
+                        <select id="major" name="major" required>
+                            <option value="">-- Please select a major --</option>
+                            <option value="cs">Computer Science</option>
+                            <option value="business">Business Administration</option>
+                            <option value="engineering">Engineering</option>
+                            <option value="health">Health Sciences</option>
+                            <option value="arts">Arts & Humanities</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </fieldset>
+
+                <!-- Course Selection -->
+                <fieldset>
+                    <legend>Course Selection</legend>
+                    
+                    <div class="form-group">
+                        <label for="course">Select Course <span class="required">*</span></label>
+                        <select id="course" name="course" required>
+                            <option value="">-- Please select a course --</option>
+                            <option value="wd101">Web Development Bootcamp - $49.99</option>
+                            <option value="ds102">Data Science & Analytics - $59.99</option>
+                            <option value="dm103">Digital Marketing Mastery - $39.99</option>
+                            <option value="ai104">Artificial Intelligence - $69.99</option>
+                            <option value="cl105">Cloud Computing - $54.99</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Gender <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label for="male">
+                                <input type="radio" id="male" name="gender" value="male" required> Male
+                            </label>
+                            <label for="female">
+                                <input type="radio" id="female" name="gender" value="female"> Female
+                            </label>
+                            <label for="other">
+                                <input type="radio" id="other" name="gender" value="other"> Other
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Learning Preferences</label>
+                        <div class="checkbox-group">
+                            <label for="self-paced">
+                                <input type="checkbox" id="self-paced" name="preferences" value="self-paced"> Self-Paced Learning
+                            </label>
+                            <label for="live-sessions">
+                                <input type="checkbox" id="live-sessions" name="preferences" value="live-sessions"> Live Sessions
+                            </label>
+                            <label for="group-discussions">
+                                <input type="checkbox" id="group-discussions" name="preferences" value="group-discussions"> Group Discussions
+                            </label>
+                            <label for="projects">
+                                <input type="checkbox" id="projects" name="preferences" value="projects"> Hands-on Projects
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Additional Information -->
+                <fieldset>
+                    <legend>Additional Information</legend>
+                    
+                    <div class="form-group">
+                        <label for="comments">Comments or Questions</label>
+                        <textarea id="comments" name="comments" rows="4" 
+                                  placeholder="Any additional information or questions..."></textarea>
+                    </div>
+                </fieldset>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Enroll Now</button>
+                    <button type="reset" class="btn-secondary">Clear Form</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer role="contentinfo" aria-label="Site footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>LearnHub</h3>
+                <p>Empowering learners worldwide since 2025</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="gallery.html">Courses</a></li>
+                    <li><a href="booking.html">Enroll</a></li>
+                    <li><a href="help.html">Help</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>Email: info@learnhub.com</p>
+                <p>Phone: +252 61 234 5678</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 LearnHub. All rights reserved. | Student: Ayub Said Ibrahim | ID: C1250092</p>
+        </div>
+    </footer>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help & Support - LearnHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <!-- Header Section -->
+    <header role="banner" aria-label="Site header">
+        <div class="header-container">
+            <div class="logo">
+                <img src="images/logo.png" alt="LearnHub Logo" width="50" height="50">
+                <h1>LearnHub</h1>
+            </div>
+            <nav role="navigation" aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="gallery.html">Courses</a></li>
+                    <li><a href="booking.html">Enroll</a></li>
+                    <li><a href="help.html" class="active">Help</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main role="main">
+        <section class="page-header" aria-label="Page header">
+            <h1>Help & Support</h1>
+            <p>Guide to using the LearnHub platform</p>
+        </section>
+
+        <!-- Navigation Guide -->
+        <section class="help-section" aria-label="Navigation guide">
+            <h2>Navigation Guide</h2>
+            <div class="help-card">
+                <h3>How to navigate the site</h3>
+                <ul>
+                    <li><strong>Home:</strong> View featured courses and platform features</li>
+                    <li><strong>Courses:</strong> Browse the complete course catalog with images and details</li>
+                    <li><strong>Enroll:</strong> Fill out the enrollment form to register for a course</li>
+                    <li><strong>Help:</strong> Find assistance and guides for using the platform</li>
+                    <li><strong>About:</strong> Learn about the creator and platform mission</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Form Instructions -->
+        <section class="help-section" aria-label="Form instructions">
+            <h2>How to Enroll in a Course</h2>
+            <div class="help-card">
+                <h3>Step-by-step guide</h3>
+                <ol>
+                    <li><strong>Fill Personal Information:</strong> Enter your full name, email, and phone number</li>
+                    <li><strong>Select Your Major:</strong> Choose your field of study from the dropdown menu</li>
+                    <li><strong>Choose a Course:</strong> Select the course you want to enroll in</li>
+                    <li><strong>Provide Gender:</strong> Select your gender from the radio buttons</li>
+                    <li><strong>Select Preferences:</strong> Check your preferred learning methods</li>
+                    <li><strong>Add Comments:</strong> Include any questions or special requests</li>
+                    <li><strong>Submit:</strong> Click the "Enroll Now" button to complete registration</li>
+                </ol>
+                <p class="help-note"><strong>Note:</strong> All fields marked with <span class="required">*</span> are required.</p>
+            </div>
+        </section>
+
+        <!-- Images and Tables Guide -->
+        <section class="help-section" aria-label="Images and tables guide">
+            <h2>Understanding Course Information</h2>
+            <div class="help-grid">
+                <div class="help-card">
+                    <h3>Course Images</h3>
+                    <p>The gallery section displays course preview images. Each image includes:</p>
+                    <ul>
+                        <li>Course title and description</li>
+                        <li>Status badges (Popular, New, Trending)</li>
+                        <li>Clickable enrollment links</li>
+                    </ul>
+                </div>
+                <div class="help-card">
+                    <h3>Course Data Tables</h3>
+                    <p>The course catalog table provides detailed information:</p>
+                    <ul>
+                        <li>Course code and name</li>
+                        <li>Instructor details</li>
+                        <li>Duration and price</li>
+                        <li>Enrollment links</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="help-section" aria-label="Frequently asked questions">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h3>How do I access my courses after enrollment?</h3>
+                    <p>After successful enrollment, you will receive a confirmation email with login credentials to access your courses.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Can I get a refund?</h3>
+                    <p>Yes, we offer a 30-day money-back guarantee if you're not satisfied with the course.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Do I get a certificate?</h3>
+                    <p>Yes, all courses include a certificate of completion that you can share on your LinkedIn profile.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>How long do I have access to the course?</h3>
+                    <p>You have lifetime access to all course materials after enrollment.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer role="contentinfo" aria-label="Site footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>LearnHub</h3>
+                <p>Empowering learners worldwide since 2025</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="gallery.html">Courses</a></li>
+                    <li><a href="booking.html">Enroll</a></li>
+                    <li><a href="help.html">Help</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>Email: info@learnhub.com</p>
+                <p>Phone: +252 61 234 5678</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 LearnHub. All rights reserved. | Student: Ayub Said Ibrahim | ID: C1250092</p>
+        </div>
+    </footer>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About LearnHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <!-- Header Section -->
+    <header role="banner" aria-label="Site header">
+        <div class="header-container">
+            <div class="logo">
+                <img src="images/logo.png" alt="LearnHub Logo" width="50" height="50">
+                <h1>LearnHub</h1>
+            </div>
+            <nav role="navigation" aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="gallery.html">Courses</a></li>
+                    <li><a href="booking.html">Enroll</a></li>
+                    <li><a href="help.html">Help</a></li>
+                    <li><a href="about.html" class="active">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main role="main">
+        <section class="page-header" aria-label="Page header">
+            <h1>About LearnHub</h1>
+            <p>Empowering the next generation of learners</p>
+        </section>
+
+        <!-- About Creator -->
+        <section class="about-creator" aria-label="About the creator">
+            <h2>About the Creator</h2>
+            <div class="creator-profile">
+                <div class="creator-info">
+                    <h3>Ayub Said Ibrahim</h3>
+                    <p><strong>Student ID:</strong> C1250092</p>
+                    <p><strong>Course:</strong> Computer Science</p>
+                    <p><strong>University:</strong> Jamhuriya University of Science & Technology</p>
+                    <p><strong>Faculty:</strong> Faculty of Computer & IT</p>
+                    <p><strong>Academic Year:</strong> 2025</p>
+                    <p><strong>Project:</strong> Online Learning Platform (E-learning site with course catalog, instructor profiles, and enrollment form)</p>
+                </div>
+                <div class="creator-message">
+                    <h4>Message from the Creator</h4>
+                    <p>I created LearnHub to provide accessible, high-quality education to learners around the world. My vision is to bridge the gap between traditional education and modern digital learning, making knowledge available to everyone regardless of their location or circumstances.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Overview -->
+        <section class="project-overview" aria-label="Project overview">
+            <h2>Project Overview</h2>
+            <div class="overview-grid">
+                <div class="overview-card">
+                    <h3>Purpose</h3>
+                    <p>This project demonstrates the development of a fully functional e-learning platform using HTML5 and CSS3.</p>
+                </div>
+                <div class="overview-card">
+                    <h3>Features</h3>
+                    <ul>
+                        <li>Responsive design with Flexbox</li>
+                        <li>Course gallery with images</li>
+                        <li>Course catalog data table</li>
+                        <li>Enrollment form with validation</li>
+                        <li>Accessible and semantic HTML</li>
+                    </ul>
+                </div>
+                <div class="overview-card">
+                    <h3>Technologies Used</h3>
+                    <ul>
+                        <li>HTML5</li>
+                        <li>CSS3 (Flexbox, Gradients, Transitions)</li>
+                        <li>W3C Validated Code</li>
+                        <li>GitHub Pages Hosting</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section class="skills" aria-label="Skills">
+            <h2>Skills & Expertise</h2>
+            <table class="skills-table">
+                <thead>
+                    <tr>
+                        <th>Skill</th>
+                        <th>Proficiency</th>
+                        <th>Experience</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>HTML5</td>
+                        <td>Advanced</td>
+                        <td>3 years</td>
+                    </tr>
+                    <tr>
+                        <td>CSS3</td>
+                        <td>Advanced</td>
+                        <td>3 years</td>
+                    </tr>
+                    <tr>
+                        <td>JavaScript</td>
+                        <td>Intermediate</td>
+                        <td>2 years</td>
+                    </tr>
+                    <tr>
+                        <td>React.js</td>
+                        <td>Intermediate</td>
+                        <td>1 year</td>
+                    </tr>
+                    <tr>
+                        <td>Python</td>
+                        <td>Intermediate</td>
+                        <td>2 years</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3">Continuously learning and improving skills</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </section>
+
+        <!-- Contact Information -->
+        <section class="contact-info" aria-label="Contact information">
+            <h2>Get in Touch</h2>
+            <div class="contact-details">
+                <p><strong>Email:</strong> ayub.said@learnhub.com</p>
+                <p><strong>Phone:</strong> +252 61 234 5678</p>
+                <p><strong>GitHub:</strong> <a href="https://github.com/C1250092" target="_blank" rel="noopener noreferrer">github.com/C1250092</a></p>
+                <p><strong>LinkedIn:</strong> <a href="#" target="_blank" rel="noopener noreferrer">linkedin.com/in/ayub-said</a></p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer role="contentinfo" aria-label="Site footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>LearnHub</h3>
+                <p>Empowering learners worldwide since 2025</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="gallery.html">Courses</a></li>
+                    <li><a href="booking.html">Enroll</a></li>
+                    <li><a href="help.html">Help</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>Email: info@learnhub.com</p>
+                <p>Phone: +252 61 234 5678</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 LearnHub. All rights reserved. | Student: Ayub Said Ibrahim | ID: C1250092</p>
+        </div>
+    </footer>
+</body>
+</html>
